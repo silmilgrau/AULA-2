@@ -1,12 +1,443 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>aula 3o </title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SUSTENTABILIDADE NA INDÚSTRIA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:#07140d;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px;
+    }
+
+    .hero-content{
+      max-width:1000px;
+      animation: fade 1.5s ease;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#1db954;
+      padding:12px 25px;
+      border-radius:40px;
+      font-size:14px;
+      letter-spacing:2px;
+      margin-bottom:30px;
+      font-weight:bold;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:30px;
+      text-transform:uppercase;
+    }
+
+    .hero h1 span{
+      color:#1db954;
+    }
+
+    .hero p{
+      font-size:1.4rem;
+      line-height:1.8;
+      color:#e6e6e6;
+      max-width:850px;
+      margin:auto;
+    }
+
+    .buttons{
+      margin-top:40px;
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 35px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+      font-size:1rem;
+    }
+
+    .btn-green{
+      background:#1db954;
+      color:white;
+    }
+
+    .btn-green:hover{
+      background:#179b46;
+      transform:scale(1.05);
+    }
+
+    .btn-outline{
+      border:2px solid #1db954;
+      color:#1db954;
+    }
+
+    .btn-outline:hover{
+      background:#1db954;
+      color:white;
+    }
+
+    /* SEÇÃO */
+
+    section{
+      padding:90px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      margin-bottom:20px;
+      color:#1db954;
+    }
+
+    .section-title p{
+      max-width:800px;
+      margin:auto;
+      line-height:1.8;
+      color:#cfcfcf;
+      font-size:1.1rem;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#102118;
+      padding:35px;
+      border-radius:20px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card h3{
+      font-size:1.5rem;
+      margin-bottom:20px;
+      color:#1db954;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#dcdcdc;
+    }
+
+    /* IMPACTO */
+
+    .impact{
+      background:
+      linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+      url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      text-align:center;
+    }
+
+    .impact h2{
+      font-size:4rem;
+      margin-bottom:25px;
+    }
+
+    .impact p{
+      max-width:900px;
+      margin:auto;
+      font-size:1.3rem;
+      line-height:1.8;
+      color:#f0f0f0;
+    }
+
+    /* ESTATÍSTICAS */
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+      gap:30px;
+      margin-top:60px;
+    }
+
+    .stat-box{
+      background:#13261c;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+    }
+
+    .stat-box h3{
+      font-size:3rem;
+      color:#1db954;
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      color:#d9d9d9;
+      letter-spacing:1px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#050b07;
+      text-align:center;
+      padding:40px 20px;
+      color:#8d8d8d;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    footer h3{
+      color:#1db954;
+      margin-bottom:15px;
+      font-size:1.6rem;
+    }
+
+    /* ANIMAÇÃO */
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .hero p{
+        font-size:1.1rem;
+      }
+
+      .impact h2{
+        font-size:2.5rem;
+      }
+
+      .section-title h2{
+        font-size:2.3rem;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+    }
+
+  </style>
 </head>
+
 <body>
-  
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        SUSTENTABILIDADE • INOVAÇÃO • FUTURO
+      </div>
+
+      <h1>
+        O futuro da indústria depende das escolhas de <span>hoje</span>
+      </h1>
+
+      <p>
+        A produção industrial precisa evoluir sem comprometer o planeta.
+        Sustentabilidade significa gerar desenvolvimento, reduzir impactos ambientais
+        e criar um futuro mais limpo para as próximas gerações.
+      </p>
+
+      <div class="buttons">
+        <a href="#acoes" class="btn btn-green">Ver soluções</a>
+        <a href="#impacto" class="btn btn-outline">Entender o impacto</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- AÇÕES -->
+
+  <section id="acoes">
+
+    <div class="section-title">
+      <h2>Transformar é necessário</h2>
+
+      <p>
+        Empresas sustentáveis não apenas protegem o meio ambiente,
+        mas também fortalecem a economia, a inovação e a qualidade de vida.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>♻ Energia Limpa</h3>
+
+        <p>
+          A utilização de fontes renováveis reduz a emissão de gases poluentes
+          e contribui para uma produção industrial mais responsável.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🌱 Redução de Resíduos</h3>
+
+        <p>
+          Diminuir desperdícios significa preservar recursos naturais
+          e tornar os processos produtivos mais eficientes.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🏭 Produção Consciente</h3>
+
+        <p>
+          A indústria moderna deve equilibrar produtividade,
+          responsabilidade ambiental e compromisso social.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- IMPACTO -->
+
+  <section class="impact" id="impacto">
+
+    <h2>
+      Não existe planeta reserva
+    </h2>
+
+    <p>
+      O crescimento industrial sem responsabilidade ambiental acelera
+      mudanças climáticas, poluição e escassez de recursos naturais.
+      Cada ação sustentável representa uma oportunidade de transformar
+      o presente e proteger o futuro.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <h3>+70%</h3>
+        <p>das emissões podem ser reduzidas com tecnologias limpas</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>100%</h3>
+        <p>de responsabilidade com as futuras gerações</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>1 planeta</h3>
+        <p>para preservar e compartilhar</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FINAL -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>O desenvolvimento precisa ser sustentável</h2>
+
+      <p>
+        Sustentabilidade não é apenas uma tendência.
+        É um compromisso com a vida, com a indústria e com o futuro da humanidade.
+        Pequenas mudanças podem gerar grandes impactos.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>Silvanete Regiane</h3>
+
+    <p>
+      Produzir hoje pensando no amanhã ♻
+    </p>
+
+  </footer>
+
 </body>
 </html>
